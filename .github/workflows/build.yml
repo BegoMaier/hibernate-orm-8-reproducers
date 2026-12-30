@@ -1,0 +1,26 @@
+name: Reproducers
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        hibernate: [8.0.0.CR2, 8.0.0.CR3, 8.0.0-SNAPSHOT, 8.1.0-SNAPSHOT]
+        module: [preinsert-version, generated-listener, event-name-collision]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B -ntp -Psnapshots -pl ${{ matrix.module }} -Dhibernate.version=${{ matrix.hibernate }} verify
