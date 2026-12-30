@@ -4,7 +4,6 @@ Plain Hibernate ORM with H2 and JUnit. **The tests fail while the bugs exist, so
 
 ```
 ./mvnw verify -fae
-./mvnw verify -fae -Dhibernate.version=8.0.0.CR2
 ./mvnw verify -fae -Psnapshots -Dhibernate.version=8.1.0-SNAPSHOT
 ```
 

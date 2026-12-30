@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        hibernate: [8.0.0.CR2, 8.0.0.CR3, 8.0.0-SNAPSHOT, 8.1.0-SNAPSHOT]
+        hibernate: [8.0.0.CR3, 8.0.0-SNAPSHOT, 8.1.0-SNAPSHOT]
         module: [preinsert-version, generated-listener, event-name-collision]
     steps:
       - uses: actions/checkout@v4
